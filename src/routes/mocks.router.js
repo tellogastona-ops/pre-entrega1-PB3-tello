@@ -3,7 +3,7 @@ import {
     getMockingPets, 
     getMockingUsers, 
     generateData 
-} from '../controllers/mocks.controller.js';
+} from '../controllers/mock.controllers.js';
 
 const router = Router();
 

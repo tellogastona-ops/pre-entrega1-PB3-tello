@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { getPets } from '../controllers/mocks.controller.js';
+import { getPets } from '../controllers/mock.controllers.js';
 
 const router = Router();
 router.get('/', getPets);

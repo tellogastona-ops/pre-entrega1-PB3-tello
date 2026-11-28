@@ -9,7 +9,10 @@ const router = Router();
 // Obtener todas las adopciones
 router.get('/', async (req, res) => {
   try {
-    const adoptions = await Adoption.find().populate('owner pet');
+    const adoptions = await Adoption.find()
+      .populate({ path: 'owner', model: User })
+      .populate({ path: 'pet', model: Pet })
+      .maxTimeMS(5000);
     res.status(200).json({ status: 'success', payload: adoptions });
   } catch (error) {
     res.status(500).json({ status: 'error', error: error.message });
@@ -24,7 +27,9 @@ router.get('/:aid', async (req, res) => {
       return res.status(400).json({ status: 'error', error: 'ID de adopción inválido' });
     }
 
-    const adoption = await Adoption.findById(aid).populate('owner pet');
+    const adoption = await Adoption.findById(aid)
+      .populate({ path: 'owner', model: User })
+      .populate({ path: 'pet', model: Pet });
     if (!adoption) {
       return res.status(404).json({ status: 'error', error: 'Adopción no encontrada' });
     }
@@ -39,7 +44,6 @@ router.get('/:aid', async (req, res) => {
 router.post('/:uid/:pid', async (req, res) => {
   try {
     const { uid, pid } = req.params;
-
     if (!mongoose.Types.ObjectId.isValid(uid) || !mongoose.Types.ObjectId.isValid(pid)) {
       return res.status(400).json({ status: 'error', error: 'ID de usuario o mascota inválido' });
     }
@@ -79,7 +83,7 @@ router.post('/:uid/:pid', async (req, res) => {
   }
 });
 
-// Eliminar una adopción (útil para limpiar en tests o revertir)
+// Eliminar una adopción
 router.delete('/:aid', async (req, res) => {
   try {
     const { aid } = req.params;
